@@ -22,7 +22,7 @@ bosh cpi-config
 ```
 
 ```yaml
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 cpis:
 - name: openstack-1a

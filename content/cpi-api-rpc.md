@@ -57,7 +57,7 @@ the following context is sent for each CPI call:
 
 The CPI request ID is useful to trace a single invocation through the debug logs.
 The stemcell API version is sent if it is defined in the stemcell's manifest, for the stemcell this operation is relevant for (e.g. `create_vm`). Sometimes there is no stemcell involved in the operation, so this is undefined (e.g. `info`).
-The API version is used to determine eligibility for [registry-based property storage](cpi-api-v2-migration-guide.md#stemcell-changes-in-v2-of-the-api-contract).
+The API version tells the CPI which [agent settings format](cpi-api-v2.md#agentvm-bootstrap-settings) the stemcell's agent supports.
 
 ### Response {: #response }
 

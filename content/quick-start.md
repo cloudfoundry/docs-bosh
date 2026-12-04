@@ -1,6 +1,5 @@
-# Quick Start
+The easiest way to get started with BOSH is by running a Director on your local workstation with [Docker](https://www.docker.com/), using the [Docker CPI](docker-cpi.md). If you are interested in bringing up a director in another environment, like [Google Cloud Platform](https://cloud.google.com/), choose your IaaS from the navigation for more detailed instructions.
 
-The easiest ways to get started with BOSH is by running on your local workstation with [VirtualBox](https://www.virtualbox.org/). If you are interested in bringing up a director in another environment, like [Google Cloud Platform](https://cloud.google.com/), choose your IaaS from the navigation for more detailed instructions.
 
 ## Prerequisites
 
@@ -10,15 +9,16 @@ Before trying to deploy the Director, make sure you have satisfied the following
 
 1. Install the [`bosh` CLI](cli-v2-install.md) and its [additional dependencies](cli-v2-install.md#additional-dependencies).
 
-1. Install [VirtualBox](https://www.virtualbox.org/wiki/Downloads).
+1. Install Docker. On Linux, use [Docker Engine](https://docs.docker.com/engine/install/). On macOS, use [Docker Desktop](https://docs.docker.com/desktop/) or [Colima](https://github.com/abiosoft/colima).
+
 
 ## Install
 
-First, create a workspace for our `virtualbox` environment. This directory will keep some state and configuration files that we will need.
+First, create a workspace for our `docker` environment. This directory will keep some state and configuration files that we will need.
 
 ```shell
-mkdir -p ~/bosh-env/virtualbox
-cd ~/bosh-env/virtualbox
+mkdir -p ~/bosh-env/docker
+cd ~/bosh-env/docker
 ```
 
 Next, we'll use [bosh-deployment](https://github.com/cloudfoundry/bosh-deployment), the recommended installation method, to bootstrap our director.
@@ -27,76 +27,68 @@ Next, we'll use [bosh-deployment](https://github.com/cloudfoundry/bosh-deploymen
 git clone https://github.com/cloudfoundry/bosh-deployment.git
 ```
 
-Now, we can run the [`virtualbox/create-env.sh`](https://github.com/cloudfoundry/bosh-deployment/blob/main/virtualbox/create-env.sh) script to create our test director and configure the environment with some defaults.
+Now, we can run the [`docker/create-env`](https://github.com/cloudfoundry/bosh-deployment/blob/main/docker/create-env) script to create our test director and configure the environment with some defaults.
 
 ```shell
-./bosh-deployment/virtualbox/create-env.sh
+./bosh-deployment/docker/create-env
 ```
 
 During the bootstrap process, you will see a few stages:
 
-- Creating BOSH Director - dependencies are downloaded, the VM is created, and BOSH is installed, configured, and started.
-- Adding Network Routes - a route to the virtual network is added to ensure you will be able to connect to BOSH-managed VMs.
-- Generating `.envrc` - a settings file is generated so you can easily connect to the environment later.
-- Configuring Environment Alias - an alias is added for the `bosh` command so you can reference the environment as `vbox`.
-- Updating Cloud Config - default settings are applied to the Director so you can easily deploy software later.
+ * Preflight - checks that the `bosh` and `docker` CLIs are installed and the Docker daemon is running. On macOS, where Docker networks are not reachable from the host, it also starts a small SOCKS5 proxy container so the `bosh` CLI can reach the Director.
+ * Creating the Director - dependencies are downloaded, the container is created, and BOSH is installed, configured, and started.
+ * Writing `bosh.env` - a settings file is generated so you can easily connect to the environment later. On macOS it also sets `BOSH_ALL_PROXY` to use the proxy.
+ * Updating the cloud config, uploading a stemcell, and updating the runtime config - default settings are applied to the Director so you can easily deploy software later.
+
+Run `./bosh-deployment/docker/create-env --help` to see the available options, e.g. `--resolute` to use the Ubuntu Resolute stemcell.
 
 After a few moments, BOSH should be started. To verify, first load your connection settings, and then run your first `bosh` command where you should see similar output.
 
 ```shell
-source .envrc
-bosh -e vbox env
+source bosh.env
+bosh env
 ```
 
 Should result in:
 
 ```text
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
-Name      bosh-lite
+Name      bosh-docker
 UUID      7ce65259-471a-424b-88cb-9d3cee85db2c
-Version   265.2.0 (00000000)
-CPI       warden_cpi
+Version   283.1.8 (00000000)
+CPI       docker_cpi
 User      admin
 ```
 
 Congratulations - BOSH is running! Now you're ready to [deploy](#deploy)
 
 !!! help "Troubleshooting"
-    If you run into any trouble, please continue to the [VirtualBox Troubleshooting](bosh-lite.md) section.
+    If you run into any trouble, re-run the script with `--recreate`, or see the [Docker CPI](docker-cpi.md#notes) notes.
+
 
 ## Deploy
 
-Run through quick steps below or follow [deploy workflow](basic-workflow.md) that goes through the same steps but with more explanation.
-
-1. Update cloud config
-
-    ```shell
-    bosh -e vbox update-cloud-config bosh-deployment/warden/cloud-config.yml
-    ```
-
-1. Upload stemcell
-
-    ```shell
-    bosh -e vbox upload-stemcell https://bosh.io/d/stemcells/bosh-warden-boshlite-ubuntu-noble?v=1.585
-    ```
+The cloud config and stemcell are already uploaded, so you can deploy right away. Run through quick steps below or follow [deploy workflow](basic-workflow.md) that goes through the same steps but with more explanation.
 
 1. Deploy example deployment
 
     ```shell
-    bosh -e vbox -d zookeeper deploy <(wget -O- https://raw.githubusercontent.com/cppforlife/zookeeper-release/master/manifests/zookeeper.yml)
+    bosh -d zookeeper deploy <(curl -sL https://raw.githubusercontent.com/cppforlife/zookeeper-release/master/manifests/zookeeper.yml) \
+      -o <(echo '[{type: replace, path: /stemcells/alias=default/os, value: ubuntu-noble}]')
     ```
 
 1. Run Zookeeper smoke tests
 
     ```shell
-    bosh -e vbox -d zookeeper run-errand smoke-tests
+    bosh -d zookeeper run-errand smoke-tests
     ```
 
 ## Clean up
 
-The test director can be deleted using the [`virtualbox/delete-env.sh`](https://github.com/cloudfoundry/bosh-deployment/blob/main/virtualbox/delete-env.sh) script.
+First delete the example deployment, then delete the test director by running the same script with `--destroy`. Deleting the director does not delete its deployments, so their containers would otherwise keep running.
 
 ```shell
-./bosh-deployment/virtualbox/delete-env.sh
+bosh -d zookeeper delete-deployment
+./bosh-deployment/docker/create-env --destroy
 ```

@@ -22,7 +22,7 @@ The following table maps BOSH concepts to their Azure-native equivalents.
 | Persistent Disk   | [Disk Storage][azure_docs_disks] and [Managed Disks][azure_docs_managed_disks] |
 | Disk Snapshot     | [Managed Disk Snapshot][azure_docs_disk_snapshots]                             |
 | Stemcell          | [Azure Compute Gallery Images](azure-compute-gallery.md)                       |
-| Agent Settings    | Config Drive; BOSH Registry                                                    |
+| Agent Settings    | Config Drive                                                                   |
 
 [azure_docs_azs]: https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview
 [azure_docs_vm_sizes]: https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview

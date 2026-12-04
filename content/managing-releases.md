@@ -72,11 +72,11 @@ Sometimes however two different releases (e.g. 1.0.1 and 1.0.3) may end up with 
 Once release is uploaded to the Director, it can be inspected via [`bosh inspect-release` command](cli-v2.md#inspect-release). It will show names and fingerprints of jobs and packages. It will also show job details such as consumed and provided links.
 
 ```shell
-bosh -e vbox inspect-release zookeeper/0.0.5
+bosh -e my-env inspect-release zookeeper/0.0.5
 ```
 
 ```shell
-Using environment '192.168.56.6' as '?'
+Using environment '10.245.0.10' as '?'
 
 Job                                                   Blobstore ID                          Digest                                    Links Consumed           Links Provided
 smoke-tests/840b14bc609483bb03cf87a938bc69e76a6e2d88  98a1fb64-9851-4c28-bac5-df8a96d76449  abafa9fc0c4d35fc818cc55438cbf19bd029a418  - name: conn             -

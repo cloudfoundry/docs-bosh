@@ -5,13 +5,13 @@ Once the deployment manifest is complete and the referenced stemcells and releas
 To create a Zookeeper deployment from `zookeeper.yml` deployment manifest run the deploy command:
 
 ```shell
-bosh -e vbox -d zookeeper deploy zookeeper.yml
+bosh -e my-env -d zookeeper deploy zookeeper.yml
 ```
 
 Should result in:
 
 ```shell
-Using environment '192.168.56.6' as '?'
+Using environment '10.245.0.10' as '?'
 
 Task 1133
 
@@ -36,13 +36,13 @@ Succeeded
 After the deploy command completes with either success or failure you can run a command to list VMs created for this deployment:
 
 ```shell
-bosh -e vbox -d zookeeper instances
+bosh -e my-env -d zookeeper instances
 ```
 
 Should result in:
 
 ```shell
-Using environment '192.168.56.6' as '?'
+Using environment '10.245.0.10' as '?'
 
 Deployment 'zookeeper'
 

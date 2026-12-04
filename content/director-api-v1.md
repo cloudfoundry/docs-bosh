@@ -99,17 +99,17 @@ Once a Director task is created, clients can follow its progress by polling [`GE
 #### Example
 
 ```shell
-curl -s -k https://192.168.56.4:25555/info | jq .
+curl -s -k https://10.245.0.10:25555/info | jq .
 bosh curl /info | jq .
 ```
 
 ```json
 {
-  "name": "Bosh Lite Director",
+  "name": "bosh-docker",
   "uuid": "2daf673a-9755-4b4f-aa6d-3632fbed8012",
   "version": "1.3126.0 (00000000)",
   "user": null,
-  "cpi": "warden_cpi",
+  "cpi": "docker_cpi",
   "user_authentication": {
     "type": "basic",
     "options": {}
@@ -143,7 +143,7 @@ bosh curl /info | jq .
 #### Example
 
 ```shell
-curl -s -k https://192.168.56.4:25555/configs?latest=true | jq .
+curl -s -k https://10.245.0.10:25555/configs?latest=true | jq .
 bosh curl /configs?latest=true | jq .
 ```
 
@@ -187,7 +187,7 @@ The request body consists of a single JSON hash with the following key, value pa
 #### Example
 
 ```shell
-curl -s -k -H 'Content-Type: application/json' -d '{"name": "test", "type": "cloud", "content": "--- {}"}' https://192.168.56.4:25555/configs | jq .
+curl -s -k -H 'Content-Type: application/json' -d '{"name": "test", "type": "cloud", "content": "--- {}"}' https://10.245.0.10:25555/configs | jq .
 ```
 
 ```json
@@ -225,7 +225,7 @@ The request body consists of a single JSON hash with the following key, value pa
 #### Example
 
 ```shell
-curl -s -k -H 'Content-Type: application/json' -d '{"name": "default", "type": "cloud", "content": "--- {}"}' https://192.168.56.4:25555/configs/diff | jq .
+curl -s -k -H 'Content-Type: application/json' -d '{"name": "default", "type": "cloud", "content": "--- {}"}' https://10.245.0.10:25555/configs/diff | jq .
 ```
 
 ```json
@@ -251,7 +251,7 @@ curl -s -k -H 'Content-Type: application/json' -d '{"name": "default", "type": "
 #### Example
 
 ```shell
-curl -s -k -X DELETE https://192.168.56.4:25555/configs?type=cloud&name=test
+curl -s -k -X DELETE https://10.245.0.10:25555/configs?type=cloud&name=test
 ```
 
 ---
@@ -285,7 +285,7 @@ See [Director tasks](director-tasks.md) for related info.
 #### Examples
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?verbose=2&limit=3' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks?verbose=2&limit=3' | jq .
 bosh curl '/tasks?verbose=2&limit=3' | jq .
 ```
 
@@ -294,7 +294,7 @@ bosh curl '/tasks?verbose=2&limit=3' | jq .
   {
     "id": 1180,
     "state": "processing",
-    "description": "run errand acceptance_tests from deployment cf-warden",
+    "description": "run errand acceptance_tests from deployment cf",
     "timestamp": 1447033291,
     "result": null,
     "user": "admin",
@@ -322,7 +322,7 @@ bosh curl '/tasks?verbose=2&limit=3' | jq .
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?state=queued,processing,cancelling&verbose=2' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks?state=queued,processing,cancelling&verbose=2' | jq .
 bosh curl '/tasks?state=queued,processing,cancelling&verbose=2' | jq .
 ```
 
@@ -331,7 +331,7 @@ bosh curl '/tasks?state=queued,processing,cancelling&verbose=2' | jq .
   {
     "id": 1180,
     "state": "processing",
-    "description": "run errand acceptance_tests from deployment cf-warden",
+    "description": "run errand acceptance_tests from deployment cf",
     "timestamp": 1447033291,
     "result": null,
     "user": "admin",
@@ -341,7 +341,7 @@ bosh curl '/tasks?state=queued,processing,cancelling&verbose=2' | jq .
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?deploymet=cf-warden' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks?deploymet=cf' | jq .
 ```
 
 ```json
@@ -349,7 +349,7 @@ curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?deploymet=cf-warden'
   {
     "id": 1180,
     "state": "processing",
-    "description": "run errand acceptance_tests from deployment cf-warden",
+    "description": "run errand acceptance_tests from deployment cf",
     "timestamp": 1447033291,
     "result": null,
     "user": "admin",
@@ -359,7 +359,7 @@ curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?deploymet=cf-warden'
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks?context_id=4528' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks?context_id=4528' | jq .
 bosh curl '/tasks?context_id=4528' | jq .
 ```
 
@@ -368,7 +368,7 @@ bosh curl '/tasks?context_id=4528' | jq .
   {
     "id": 1180,
     "state": "processing",
-    "description": "run errand acceptance_tests from deployment cf-warden",
+    "description": "run errand acceptance_tests from deployment cf",
     "timestamp": 1447033291,
     "result": null,
     "user": "admin",
@@ -390,7 +390,7 @@ See additional schema details [above](#list-tasks).
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1180' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1180' | jq .
 bosh curl '/tasks/1180' | jq .
 ```
 
@@ -398,7 +398,7 @@ bosh curl '/tasks/1180' | jq .
 {
   "id": 1180,
   "state": "processing",
-  "description": "run errand acceptance_tests from deployment cf-warden",
+  "description": "run errand acceptance_tests from deployment cf",
   "timestamp": 1447033291,
   "result": null,
   "user": "admin",
@@ -417,7 +417,7 @@ bosh curl '/tasks/1180' | jq .
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1180/output?type=debug'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1180/output?type=debug'
 bosh curl '/tasks/1180/output?type=debug'
 ```
 
@@ -439,7 +439,7 @@ D, [2015-11-09 02:19:36 #32545] [task:1180] DEBUG -- DirectorJobRunner: (0.00031
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1181/output?type=event'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1181/output?type=event'
 bosh curl '/tasks/1181/output?type=event'
 ```
 
@@ -479,7 +479,7 @@ bosh curl '/tasks/1181/output?type=event'
 #### Example of VM details task
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1181/output?type=result'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1181/output?type=result'
 bosh curl '/tasks/1181/output?type=event'
 ```
 
@@ -580,7 +580,7 @@ Empty.
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/stemcells | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/stemcells | jq .
 bosh curl '/stemcells' | jq .
 ```
 
@@ -592,7 +592,7 @@ bosh curl '/stemcells' | jq .
     "version": "1.585",
     "cid": "stemcell-f580d090-7cdb-4ee2-6d9a-fd2b155024f8",
     "deployments": [
-      { "name": "cf-warden" }
+      { "name": "cf" }
     ]
   }
 ]
@@ -619,21 +619,21 @@ bosh curl '/stemcells' | jq .
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/releases | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/releases | jq .
 bosh curl '/releases' | jq .
 ```
 
 ```json
 [
   {
-    "name": "bosh-warden-cpi",
+    "name": "bosh-docker-cpi",
     "release_versions": [
       {
-        "version": "28",
+        "version": "0.2.21",
         "commit_hash": "4c36884a",
         "uncommitted_changes": false,
         "currently_deployed": false,
-        "job_names": [ "warden_cpi" ]
+        "job_names": [ "docker_cpi" ]
       }
     ]
   },
@@ -681,14 +681,14 @@ bosh curl '/releases' | jq .
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/deployments | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/deployments | jq .
 bosh curl '/deployments' | jq .
 ```
 
 ```json
 [
   {
-    "name": "cf-warden",
+    "name": "cf",
     "cloud_config": "none",
     "releases": [
       {
@@ -727,14 +727,14 @@ bosh curl '/deployments' | jq .
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/deployments?exclude_configs=true&exclude_releases=true&exclude_stemcells=true | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/deployments?exclude_configs=true&exclude_releases=true&exclude_stemcells=true | jq .
 bosh curl '/deployments?exclude_configs=true&exclude_releases=true&exclude_stemcells=true' | jq .
 ```
 
 ```json
 [
   {
-    "name": "cf-warden"
+    "name": "cf"
   }
 ]
 ```
@@ -774,13 +774,13 @@ Creating/updating a deployment is performed in a Director task. Response will be
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/deployments/cf-warden | jq .
-bosh curl '/deployments/cf-warden' | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/deployments/cf | jq .
+bosh curl '/deployments/cf' | jq .
 ```
 
 ```json
 {
-  "manifest": "---\nname: cf-warden\n..."
+  "manifest": "---\nname: cf\n..."
 }
 ```
 
@@ -970,7 +970,7 @@ Performed in a Director task. Response will be a redirect to a task resource.
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/deployments/example/instances' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/deployments/example/instances' | jq .
 bosh curl '/deployments/example/instances' | jq . 
 ```
 
@@ -1023,22 +1023,22 @@ bosh curl '/deployments/example/instances' | jq .
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/deployments/example/instances?format=full'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/deployments/example/instances?format=full'
 bosh curl 'deployments/example/instances?format=full'
 ```
 
 ```text
 < HTTP/1.1 302 Moved Temporarily
-< Location: https://192.168.56.4:25555/tasks/1287
+< Location: https://10.245.0.10:25555/tasks/1287
 ...
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1287' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1287' | jq .
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1287/output?type=result'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1287/output?type=result'
 ```
 
 ```text
@@ -1149,8 +1149,8 @@ curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1287/output?type=res
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/deployments/cf-warden/vms' | jq .
-bosh curl '/deployments/cf-warden/vms' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/deployments/cf/vms' | jq .
+bosh curl '/deployments/cf/vms' | jq .
 ```
 
 ```json
@@ -1220,18 +1220,18 @@ bosh curl '/deployments/cf-warden/vms' | jq .
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/deployments/cf-warden/vms?format=full'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/deployments/cf/vms?format=full'
 < HTTP/1.1 302 Moved Temporarily
-< Location: https://192.168.56.4:25555/tasks/1181
+< Location: https://10.245.0.10:25555/tasks/1181
 ...
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1181' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1181' | jq .
 ```
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/tasks/1181/output?type=result'
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/tasks/1181/output?type=result'
 ```
 
 ```json
@@ -1438,7 +1438,7 @@ See [Events](events.md) for info.
 #### Example
 
 ```shell
-curl -v -s -k https://admin:admin@192.168.56.4:25555/events | jq .
+curl -v -s -k https://admin:admin@10.245.0.10:25555/events | jq .
 bosh curl /events | jq .
 ```
 
@@ -1506,7 +1506,7 @@ See additional schema details [above](#list-events).
 #### Example
 
 ```shell
-curl -v -s -k 'https://admin:admin@192.168.56.4:25555/events/3133' | jq .
+curl -v -s -k 'https://admin:admin@10.245.0.10:25555/events/3133' | jq .
 bosh curl /events/3133 | jq .
 ```
 

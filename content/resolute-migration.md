@@ -145,7 +145,7 @@ modprobe: FATAL: Module <name> not found in directory /lib/modules/<kernel-versi
 
 The list of kept and removed modules, with the reason for each, is in [`linux-generic.csv`](https://github.com/cloudfoundry/bosh-linux-stemcell-builder/blob/ubuntu-resolute/stemcell_builder/stages/system_kernel_modules/linux-generic.csv) in the stemcell builder. To get a module back, open an issue or a pull request against [bosh-linux-stemcell-builder](https://github.com/cloudfoundry/bosh-linux-stemcell-builder) that changes its row to `remove=No`, and say what needs it.
 
-This doesn't apply to warden stemcells, which use the host's kernel.
+This doesn't apply to OCI image stemcells, which use the host's kernel.
 
 ### `/tmp` Is Still Disk-Backed
 
@@ -168,11 +168,11 @@ The stemcell includes `rsyslog-gnutls` but no longer includes `rsyslog-openssl`.
 - `sudo-rs` can't write a log file. sudo events go to `/var/log/auth.log` instead.
 - Audit rules no longer watch the `stime` syscall, which Linux 7.0 removed.
 - `auvirt` and `autrace` are no longer shipped with `auditd`.
-- On warden stemcells, `audit-rules.service` is skipped: the kernel rejects audit rule changes from inside a container. Don't expect audit records from warden containers.
+- On OCI image stemcells, `audit-rules.service` is skipped: the kernel rejects audit rule changes from inside a container. Don't expect audit records from these containers.
 
-### bosh-lite on Apple Silicon
+### Docker CPI on Apple Silicon
 
-Resolute warden stemcells don't run under Rosetta 2 emulation on Apple Silicon ([bosh-linux-stemcell-builder#577](https://github.com/cloudfoundry/bosh-linux-stemcell-builder/issues/577)). A `-rosetta` warden stemcell variant for Apple Silicon bosh-lite is available. It is for local development only, not production.
+Resolute OCI image stemcells don't run under Rosetta 2 emulation on Apple Silicon ([bosh-linux-stemcell-builder#577](https://github.com/cloudfoundry/bosh-linux-stemcell-builder/issues/577)). A `-rosetta` stemcell variant for Docker CPI directors on Apple Silicon is available. It is for local development only, not production.
 
 ## Getting Help
 
