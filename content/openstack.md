@@ -37,7 +37,7 @@ The following table maps BOSH concepts to their OpenStack-native equivalents.
 | Persistent Disk   | [Volume](https://docs.openstack.org/cinder/latest/cli/cli-manage-volumes.html)                                                                                                           |
 | Disk Snapshot     | [Volume Snapshot](https://docs.openstack.org/cinder/latest/cli/cli-manage-volumes.html)                                                                                                  |
 | Stemcell          | [Virtual Machine Image](https://docs.openstack.org/glance/latest/user/index.html)                                                                                                        |
-| Agent Settings    | [HTTP Metadata service](https://docs.openstack.org/nova/latest/user/metadata-service.html); [Config Drive](https://docs.openstack.org/nova/latest/user/config-drive.html); BOSH Registry |
+| Agent Settings    | [HTTP Metadata service](https://docs.openstack.org/nova/latest/user/metadata-service.html); [Config Drive](https://docs.openstack.org/nova/latest/user/config-drive.html)                |
 
 ## Feature Support
 
