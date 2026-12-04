@@ -26,7 +26,7 @@ Started validating
   Downloading stemcell...  Finished (00:00:02)
   Validating stemcell... Finished (00:00:04)
   Downloading release 'bosh'...  Finished (00:00:01)
-  Downloading release 'bosh-warden-cpi'...  Finished (00:00:01)
+  Downloading release 'bosh-docker-cpi'...  Finished (00:00:01)
   Validating releases... Finished (00:00:03)
   Validating deployment manifest... Finished (00:00:00)
   Validating cpi release... Finished (00:00:00)
@@ -86,7 +86,7 @@ bosh envs
 ```text
 URL            Alias
 10.0.0.6       aws
-192.168.56.6   vbox
+10.245.0.10    my-env
 
 2 environments
 
@@ -153,7 +153,7 @@ Started validating
   Downloading stemcell...  Finished (00:00:02)
   Validating stemcell... Finished (00:00:04)
   Downloading release 'bosh'...  Finished (00:00:01)
-  Downloading release 'bosh-warden-cpi'...  Finished (00:00:01)
+  Downloading release 'bosh-docker-cpi'...  Finished (00:00:01)
   Validating releases... Finished (00:00:03)
   Validating deployment manifest... Finished (00:00:00)
   Validating cpi release... Finished (00:00:00)

@@ -36,7 +36,7 @@ bosh update-config --type=my-type --name=my-configs-name configs.yml
 ```
 
 ```text
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 + configs:
 +   - name: team-a-config
@@ -56,7 +56,7 @@ bosh config --type=my-type --name=my-configs-name
 ```
 
 ```text
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 ID          1
 Type        my-type
@@ -82,7 +82,7 @@ bosh configs
 ```
 
 ```text
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 
 ID  Type     Name              Team  Created At
@@ -104,7 +104,7 @@ bosh configs --type=my-type --name=my-configs-name-b
 ```
 
 ```text
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 
 ID  Type     Name              Team  Created At

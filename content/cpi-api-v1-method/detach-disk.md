@@ -19,7 +19,7 @@ No return value
 
 ### Implementations
 
-- [cloudfoundry/bosh-warden-cpi-release](https://github.com/cloudfoundry/bosh-warden-cpi-release/blob/main/src/bosh-warden-cpi/action/detach_disk.go)
+- [cloudfoundry/bosh-docker-cpi-release](https://github.com/cloudfoundry/bosh-docker-cpi-release/blob/main/src/bosh-docker-cpi/cpi/detach_disk.go)
 
 ## Related
 

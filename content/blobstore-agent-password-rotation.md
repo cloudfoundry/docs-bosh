@@ -10,7 +10,7 @@ As of director version 268.5.0+, blobstore agent password can be rotated.
 - The Director is in a healthy state.
 - Take note of any ignored VMs. They will be omitted from the VM recreation steps.
 - All the VMs are in the `running` state in all deployments.
-- These instructions must be adapted if used with ops files (i.e. bosh-lite), as they overwrite the variables used in this procedure.
+- These instructions must be adapted if used with ops files (e.g. bosh-deployment's `docker/cpi.yml`), as they overwrite the variables used in this procedure.
 
 ## Step 1: Update the director to add a new user {: #step-1}
 

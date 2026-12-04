@@ -6,7 +6,7 @@ Since the signing CA is the Director's default CA and remains unchanged, no upda
 ## Preconditions
 
 - Director is in a healthy state and there are no new deployments in progress.
-- These instructions must be adapted if used with ops files overwriting the variables used in this procedure (i.e. bosh-lite).
+- These instructions must be adapted if used with ops files overwriting the variables used in this procedure (e.g. bosh-deployment's `docker/cpi.yml`).
 
 ## Step 1: Remove mbus SSL from `creds.yml` {: #step-1}
 
