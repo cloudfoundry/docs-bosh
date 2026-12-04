@@ -1,5 +1,8 @@
 # Migrating to Version 2
 
+!!! note
+    This guide describes the migration from V1 to V2, when the BOSH registry was still available. The registry was removed in Director v272.0.0, so CPIs can no longer rely on it.
+
 ## Migrating from V1 to V2 of the CPI API contract
 
 ### CPI Changes in V2 of the API contract

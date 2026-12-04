@@ -78,7 +78,6 @@ Process 'worker_2'                  running
 Process 'worker_3'                  running
 Process 'director_scheduler'        running
 Process 'director_nginx'            running
-Process 'registry'                  running
 Process 'health_monitor'            running
 System 'system_bm-24638eb6-55b9-4670-bb1a-23c9e3f77d91' running
 ```
