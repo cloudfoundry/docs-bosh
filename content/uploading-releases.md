@@ -36,13 +36,13 @@ CLI provides [`bosh upload-release` command](cli-v2.md#upload-release).
 - If you have a URL to a release tarball (for example a URL provided by bosh.io):
 
     ```shell
-    bosh -e vbox upload-release https://bosh.io/d/github.com/cppforlife/zookeeper-release?v=0.0.5 --sha1 65a07b7526f108b0863d76aada7fc29e2c9e2095
+    bosh -e my-env upload-release https://bosh.io/d/github.com/cppforlife/zookeeper-release?v=0.0.5 --sha1 65a07b7526f108b0863d76aada7fc29e2c9e2095
     ```
 
     Alternatively, if you have a release tarball on your local machine:
 
     ```shell
-    bosh -e vbox upload-release ~/Downloads/zookeeper-0.0.5.tgz
+    bosh -e my-env upload-release ~/Downloads/zookeeper-0.0.5.tgz
     ```
 
 - If you cloned release Git repository:
@@ -57,7 +57,7 @@ CLI provides [`bosh upload-release` command](cli-v2.md#upload-release).
     ```shell
     git clone https://github.com/cppforlife/zookeeper-release
     cd zookeeper-release/
-    bosh -e vbox upload-release
+    bosh -e my-env upload-release
     ```
 
     Alternatively, to build a release tarball locally from a release YAML file:
@@ -65,17 +65,17 @@ CLI provides [`bosh upload-release` command](cli-v2.md#upload-release).
     ```shell
     cd zookeeper-release/
     bosh create-release releases/zookeeper/zookeeper-0.0.5.yml --tarball x.tgz
-    bosh -e vbox upload-release x.tgz
+    bosh -e my-env upload-release x.tgz
     ```
 
 Once the command succeeds, you can view all uploaded releases in the Director:
 
 ```shell
-bosh -e vbox releases
+bosh -e my-env releases
 ```
 
 ```shell
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 Name       Version            Commit Hash
 dns        0+dev.1496791266*  65f3b30+

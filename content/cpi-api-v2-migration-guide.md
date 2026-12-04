@@ -111,8 +111,6 @@ cloud_properties:
     ```
 
 - For reference code, see these CPIs using the library:
-    - [Warden CPI](https://github.com/cloudfoundry/bosh-warden-cpi-release)
-    - [VirtualBox CPI](https://github.com/cloudfoundry/bosh-virtualbox-cpi-release)
     - [Docker CPI](https://github.com/cloudfoundry/bosh-docker-cpi-release)
     - [Kubernetes CPI](https://github.com/bosh-cpis/bosh-kubernetes-cpi-release)
 

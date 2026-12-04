@@ -57,7 +57,7 @@ For the complete support lifecycle matrix, detailed versioning rules, and guides
 
 Stemcells are published in two formats depending on the infrastructure:
 
-- **Full stemcells** contain the complete OS disk image. When uploaded to the Director, the Cloud Provider Interface (CPI) uploads the raw image to the IaaS and registers it as a reusable VM template or disk image. Full stemcells are published for VMware vSphere, OpenStack, Azure, and local development environments (BOSH Lite).
+- **Full stemcells** contain the complete OS disk image. When uploaded to the Director, the Cloud Provider Interface (CPI) uploads the raw image to the IaaS and registers it as a reusable VM template or disk image. Full stemcells are published for VMware vSphere, OpenStack, Azure, and as an OCI container image.
 - **Light stemcells** contain only metadata (`stemcell.MF`) and references to a machine image that has already been published to the cloud provider's public image catalog (such as an AWS AMI or GCP compute image). Because the heavy disk image is already in place on the IaaS, light stemcell tarballs are tiny (a few megabytes) and upload very quickly.
 
 Light stemcells are published for:

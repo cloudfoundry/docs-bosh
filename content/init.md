@@ -4,7 +4,7 @@ An environment consists of the Director and deployments that it orchestrates. Fi
 
 Choose your next step where to install the Director:
 
-- [On Local machine](bosh-lite.md) [recommended for a quick test]
+- [On Local machine with Docker](quick-start.md) [recommended for a quick test]
 - [On AWS](init-aws.md)
 - [On Azure](init-azure.md)
 - [On Google](init-google.md)
