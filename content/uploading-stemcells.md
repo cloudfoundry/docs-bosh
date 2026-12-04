@@ -36,7 +36,7 @@ bosh stemcells
 Should result in:
 
 ```shell
-Using environment '192.168.56.6' as client 'admin'
+Using environment '10.245.0.10' as client 'admin'
 
 Name                                         Version  OS             CPI  CID
 bosh-warden-boshlite-ubuntu-noble            1.585*   ubuntu-noble   -    e9cac3d6-0261-48a1-67f0-0ee5ba23e23b

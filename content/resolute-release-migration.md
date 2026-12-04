@@ -291,8 +291,8 @@ The kept and removed modules are listed, with reasons, in [`linux-generic.csv`](
 
 ## Testing Your Release
 
-- **Compile on the warden stemcell.** The Resolute warden stemcell is the quickest way to find compilation errors. Upload it to a bosh-lite or docker-CPI director, and deploy a manifest that uses `os: ubuntu-resolute`.
-- **Apple Silicon.** Resolute warden stemcells don't yet run under Rosetta 2 ([bosh-linux-stemcell-builder#577](https://github.com/cloudfoundry/bosh-linux-stemcell-builder/issues/577)). A `-rosetta` warden variant for Apple Silicon bosh-lite is available, but test on x86-64 if Rosetta gives you problems.
+- **Compile on the OCI image stemcell.** The Resolute OCI image stemcell (`bosh-oci-container-ubuntu-resolute`) is the quickest way to find compilation errors. Upload it to a Docker CPI director, and deploy a manifest that uses `os: ubuntu-resolute`.
+- **Apple Silicon.** Resolute OCI image stemcells don't yet run under Rosetta 2 ([bosh-linux-stemcell-builder#577](https://github.com/cloudfoundry/bosh-linux-stemcell-builder/issues/577)). A `-rosetta` variant for Docker CPI directors on Apple Silicon is available, but test on x86-64 if Rosetta gives you problems.
 - **CI.** Stemcell lines come and go, so ideally structure your pipelines to test all of them. Add an `ubuntu-resolute` job to your pipeline next to your existing stemcell lines, and keep it running.
 - **Compiled releases.** When your release works, publish a version compiled against `ubuntu-resolute` so that operators don't have to compile it. See [Compiled Releases](compiled-releases.md).
 

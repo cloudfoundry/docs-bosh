@@ -34,7 +34,7 @@ No return value
 
 ### Implementations
 
-- [bosh-warden-cpi-release](https://github.com/cloudfoundry/bosh-warden-cpi-release/blob/main/src/bosh-warden-cpi/action/delete_vm.go)
+- [cloudfoundry/bosh-docker-cpi-release](https://github.com/cloudfoundry/bosh-docker-cpi-release/blob/main/src/bosh-docker-cpi/cpi/delete_vm.go)
 
 #### Changes for V2 of the API contract
 

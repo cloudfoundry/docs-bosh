@@ -7,11 +7,11 @@ This topic describes how to build a CPI.
 CPIs are distributed as regular releases, typically with a release job called
 `cpi` and a few packages that provide compilation/runtime environment for that
 job if necessary (e.g. [bosh-aws-cpi-release][aws_cpi] includes Ruby and
-[bosh-warden-cpi-release][warden_cpi] includes golang). To qualify to be a CPI
+[bosh-docker-cpi-release][docker_cpi] includes golang). To qualify to be a CPI
 release, it must include a release job that has `bin/cpi` executable.
 
 [aws_cpi]: https://github.com/cloudfoundry/bosh-aws-cpi-release
-[warden_cpi]: https://github.com/cloudfoundry/bosh-warden-cpi-release
+[docker_cpi]: https://github.com/cloudfoundry/bosh-docker-cpi-release
 
 Both `bosh create-env` command and the Director expect to be configured with a CPI release to function properly. In the case of `bosh create-env` command, specified CPI release is unpacked and installed on the machine running the command. For the Director, CPI release job is colocated on the same VM, so that the director release job can access it.
 
@@ -35,9 +35,8 @@ The [`bosh_cpi`](https://rubygems.org/gems/bosh_cpi) gem provides a `Bosh::Cpi::
 There are a few CPI releases written in Go, as well:
 
 - [Alibaba Cloud CPI Release](https://github.com/cloudfoundry-incubator/bosh-alicloud-cpi-release)
+- [Docker CPI Release](https://github.com/cloudfoundry/bosh-docker-cpi-release)
 - [Google CPI Release](https://github.com/cloudfoundry/bosh-google-cpi-release)
-- [VirtualBox CPI Release](https://github.com/cloudfoundry/bosh-virtualbox-cpi-release)
-- [Warden CPI Release](https://github.com/cloudfoundry/bosh-warden-cpi-release)
 
 ## Testing {: #testing }
 
