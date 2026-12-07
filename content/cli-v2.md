@@ -47,7 +47,7 @@ See [Environments](cli-envs.md).
     ```text
     URL              Alias
     104.154.171.255  gcp
-    192.168.56.6     vbox
+    10.245.0.10      my-env
 
     2 environments
 
@@ -78,16 +78,15 @@ See [Environments](cli-envs.md).
     bosh create-env ~/workspace/bosh-deployment/bosh.yml \
       --state state.json \
       --vars-store ./creds.yml \
-      -o ~/workspace/bosh-deployment/virtualbox/cpi.yml \
-      -o ~/workspace/bosh-deployment/virtualbox/outbound-network.yml \
-      -o ~/workspace/bosh-deployment/bosh-lite.yml \
+      -o ~/workspace/bosh-deployment/docker/cpi.yml \
+      -o ~/workspace/bosh-deployment/docker/unix-sock.yml \
       -o ~/workspace/bosh-deployment/jumpbox-user.yml \
-      -v director_name=vbox \
-      -v internal_ip=192.168.56.6 \
-      -v internal_gw=192.168.56.1 \
-      -v internal_cidr=192.168.56.0/24 \
-      -v network_name=vboxnet0 \
-      -v outbound_network_name=NatNetwork
+      -v director_name=my-env \
+      -v internal_ip=10.245.0.10 \
+      -v internal_gw=10.245.0.1 \
+      -v internal_cidr=10.245.0.0/16 \
+      -v docker_host=unix:///var/run/docker.sock \
+      -v network=bosh-net
     ```
 
 #### Alias-Env {: #alias-env }
@@ -108,7 +107,7 @@ See [Environments](cli-envs.md).
     Remove an aliased environment. You can get list of aliases from `bosh envs`
 
     ```shell
-    bosh unalias-env vbox
+    bosh unalias-env my-env
     ```
 
 #### Delete-Env {: #delete-env }
@@ -133,16 +132,15 @@ See [Environments](cli-envs.md).
     bosh delete-env ~/workspace/bosh-deployment/bosh.yml \
       --state state.json \
       --vars-store ./creds.yml \
-      -o ~/workspace/bosh-deployment/virtualbox/cpi.yml \
-      -o ~/workspace/bosh-deployment/virtualbox/outbound-network.yml \
-      -o ~/workspace/bosh-deployment/bosh-lite.yml \
+      -o ~/workspace/bosh-deployment/docker/cpi.yml \
+      -o ~/workspace/bosh-deployment/docker/unix-sock.yml \
       -o ~/workspace/bosh-deployment/jumpbox-user.yml \
-      -v director_name=vbox \
-      -v internal_ip=192.168.56.6 \
-      -v internal_gw=192.168.56.1 \
-      -v internal_cidr=192.168.56.0/24 \
-      -v network_name=vboxnet0 \
-      -v outbound_network_name=NatNetwork
+      -v director_name=my-env \
+      -v internal_ip=10.245.0.10 \
+      -v internal_gw=10.245.0.1 \
+      -v internal_cidr=10.245.0.0/16 \
+      -v docker_host=unix:///var/run/docker.sock \
+      -v network=bosh-net
     ```
 
 ---
@@ -185,18 +183,18 @@ See [Environments](cli-envs.md).
     - `--details` Show director's certificates details
 
     ```shell
-    bosh -e vbox env --details
+    bosh -e my-env env --details
     ```
 
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as '?'
+    Using environment '10.245.0.10' as '?'
 
-    Name      vbox
+    Name      my-env
     UUID      eeb27cc6-467e-4c1d-a8f9-f1a8de759f52
     Version   260.5.0 (00000000)
-    CPI       warden_cpi
+    CPI       docker_cpi
     Features  dns: disabled
               snapshots: disabled
     User      admin
@@ -235,7 +233,7 @@ See [Uploading Stemcells](uploading-stemcells.md).
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as '?'
+    Using environment '10.245.0.10' as '?'
 
     Name                                         Version    OS             CPI  CID
     bosh-warden-boshlite-ubuntu-noble            1.585*     ubuntu-noble   -    6cbb176a-6a43-42...
@@ -517,7 +515,7 @@ See [Uploading Releases](uploading-releases.md).
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as client 'admin'
+    Using environment '10.245.0.10' as client 'admin'
 
     Name               Version   Commit Hash
     capi               1.21.0*   716aa812
@@ -613,7 +611,7 @@ See [Uploading Releases](uploading-releases.md).
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as client 'admin'
+    Using environment '10.245.0.10' as client 'admin'
 
     Job                                                                    Blobstore ID       Digest       Links Consumed    Links Provided
     acceptance-tests/943c6083581e623dc66c7d9126d8e5989c4c2b31              0f3cd013-1d3d-...  17e5e4fc...  -                 -
@@ -707,7 +705,7 @@ See [Configs](configs.md).
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as client 'admin'
+    Using environment '10.245.0.10' as client 'admin'
 
     Type     Name
     cloud    default
@@ -917,7 +915,7 @@ bosh -e my-env config --type=deploy --name=default
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as client 'admin'
+    Using environment '10.245.0.10' as client 'admin'
 
     Name                                Release(s)                Stemcell(s)                                         Team(s)
     cf                                  binary-buildpack/1.0.9    bosh-warden-boshlite-ubuntu-noble/1.585             -
@@ -950,13 +948,13 @@ bosh -e my-env config --type=deploy --name=default
     Can be used to determine if Director has a deployment with a given name.
 
     ```shell
-    bosh -e vbox -d cf dep
+    bosh -e my-env -d cf dep
     ```
 
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as client 'admin'
+    Using environment '10.245.0.10' as client 'admin'
 
     Name  Release(s)              Stemcell(s)                                         Team(s)  Cloud Config
     cf    binary-buildpack/1.0.9  bosh-warden-boshlite-ubuntu-noble/1.585             -        latest
@@ -1001,7 +999,7 @@ bosh -e my-env config --type=deploy --name=default
     - `PATH` Path to a manifest file
 
     ```shell
-    bosh -e vbox -d cf deploy cf.yml -v system_domain=sys.example.com -o large-footprint.yml
+    bosh -e my-env -d cf deploy cf.yml -v system_domain=sys.example.com -o large-footprint.yml
     ```
 
 !!! note  
@@ -1020,8 +1018,8 @@ bosh -e my-env config --type=deploy --name=default
     Succeeds even if deployment is not found.
 
     ```shell
-    bosh -e vbox -d cf deld
-    bosh -e vbox -d cf deld --force
+    bosh -e my-env -d cf deld
+    bosh -e my-env -d cf deld --force
     ```
 
 #### Instances {: #instances }
@@ -1036,11 +1034,11 @@ bosh -e my-env config --type=deploy --name=default
     - `-f`, `--failing` Only show failing instances
 
     ```shell
-    bosh -e vbox is -i
-    bosh -e vbox is --ps --vitals
-    bosh -e vbox -d cf is
-    bosh -e vbox -d cf is --ps
-    bosh -e vbox -d cf is --ps --vitals
+    bosh -e my-env is -i
+    bosh -e my-env is --ps --vitals
+    bosh -e my-env -d cf is
+    bosh -e my-env -d cf is --ps
+    bosh -e my-env -d cf is --ps --vitals
     ```
 
 #### Manifest {: #manifest }
@@ -1050,7 +1048,7 @@ bosh -e my-env config --type=deploy --name=default
     Prints deployment manifest to `stdout`. In case a deployment failed, it will print the manifest of the last successful deploy.
 
     ```shell
-    bosh -e vbox -d cf man > /tmp/manifest.yml
+    bosh -e my-env -d cf man > /tmp/manifest.yml
     ```
 
 #### Recreate {: #recreate }
@@ -1069,12 +1067,12 @@ bosh -e my-env config --type=deploy --name=default
     - `--no-converge` update only the specified instance with current instance state. See [Deployment Convergence](deployment-convergence.md) for more details
 
     ```shell
-    bosh -e vbox -d cf recreate
-    bosh -e vbox -d cf recreate --fix
-    bosh -e vbox -d cf recreate diego-cell
-    bosh -e vbox -d cf recreate diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
-    bosh -e vbox -d cf recreate diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --skip-drain
-    bosh -e vbox -d cf recreate diego-cell --canaries=0 --max-in-flight=100%
+    bosh -e my-env -d cf recreate
+    bosh -e my-env -d cf recreate --fix
+    bosh -e my-env -d cf recreate diego-cell
+    bosh -e my-env -d cf recreate diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
+    bosh -e my-env -d cf recreate diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --skip-drain
+    bosh -e my-env -d cf recreate diego-cell --canaries=0 --max-in-flight=100%
     ```
 
     !!! warning
@@ -1164,14 +1162,14 @@ bosh -e my-env config --type=deploy --name=default
     See [Location and use of logs](job-logs.md) for details.
 
     ```shell
-    bosh -e vbox -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
-    bosh -e vbox -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --follow --job=rep --job=silkd
-    bosh -e vbox -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --only='*/*stderr.log'
-    bosh -e vbox -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --agent --only=current --only=sync-time.out
-    bosh -e vbox -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --system --only=kern.log --only=syslog --only=auth.log
-    bosh -e vbox -d cf logs -f
-    bosh -e vbox -d cf logs -f --num=1000
-    bosh -e vbox -d cf logs -f --system --num=1000
+    bosh -e my-env -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
+    bosh -e my-env -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --follow --job=rep --job=silkd
+    bosh -e my-env -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --only='*/*stderr.log'
+    bosh -e my-env -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --agent --only=current --only=sync-time.out
+    bosh -e my-env -d cf logs diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --system --only=kern.log --only=syslog --only=auth.log
+    bosh -e my-env -d cf logs -f
+    bosh -e my-env -d cf logs -f --num=1000
+    bosh -e my-env -d cf logs -f --system --num=1000
     ```
 
     !!! note
@@ -1199,11 +1197,11 @@ bosh -e my-env config --type=deploy --name=default
     - `--object-name=NAME` show events with given object name
 
     ```shell
-    bosh -e vbox events --instance diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
-    bosh -e vbox events --instance diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --task 281
-    bosh -e vbox events -d my-dep
-    bosh -e vbox events --before-id=1298284
-    bosh -e vbox events --before="2016-05-08 17:26:32 UTC" --after="2016-05-07 UTC"
+    bosh -e my-env events --instance diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0
+    bosh -e my-env events --instance diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 --task 281
+    bosh -e my-env events -d my-dep
+    bosh -e my-env events --before-id=1298284
+    bosh -e my-env events --before="2016-05-08 17:26:32 UTC" --after="2016-05-07 UTC"
     ```
 
 #### Event {: #event }
@@ -1232,9 +1230,9 @@ bosh -e my-env config --type=deploy --name=default
     - `--cloud-properties` Show cloud properties
 
     ```shell
-    bosh -e vbox vms
-    bosh -e vbox -d cf vms
-    bosh -e vbox -d cf vms --vitals
+    bosh -e my-env vms
+    bosh -e my-env -d cf vms
+    bosh -e my-env -d cf vms --vitals
     ```
 
 #### Delete-Vm {: #delete-vm }
@@ -1244,7 +1242,7 @@ bosh -e my-env config --type=deploy --name=default
     Deletes VM without going through typical instance lifecycle. Clears out VM reference from a Director database if referenced by any instance.
 
     ```shell
-    bosh -e vbox -d cf delete-vm i-fs384238fjwjf8
+    bosh -e my-env -d cf delete-vm i-fs384238fjwjf8
     ```
 
 #### Orphaned-Vms {: #orphaned-vms }
@@ -1254,7 +1252,7 @@ bosh -e my-env config --type=deploy --name=default
     List all the orphaned VMs for all deployments.
 
     ```shell
-    bosh -e vbox orphaned-vms
+    bosh -e my-env orphaned-vms
     ```
 
 ---
@@ -1277,7 +1275,7 @@ bosh -e my-env config --type=deploy --name=default
     Orphans a disk attached to an instance. You can get disk's CID from `bosh instances --details`.
 
     ```shell
-    bosh -e vbox orphan-disk xxxx-xxxx-xxxx
+    bosh -e my-env orphan-disk xxxx-xxxx-xxxx
     ```
 
 #### Attach-Disk {: #attach-disk }
@@ -1289,7 +1287,7 @@ bosh -e my-env config --type=deploy --name=default
     - `--disk-properties=PROPERTIES` Disk properties to use for the new disk. Use 'copy' to copy the properties from the currently attached disk
 
     ```shell
-    bosh -e vbox -d cf attach-disk postgres/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 vol-shw8f293f2f2
+    bosh -e my-env -d cf attach-disk postgres/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 vol-shw8f293f2f2
     ```
 
 #### Delete-Disk {: #delete-disk }
@@ -1301,8 +1299,8 @@ bosh -e my-env config --type=deploy --name=default
     - `--dynamic` Delete a dynamic disk by name (bosh-cli v7.10.8+)
 
     ```shell
-    bosh -e vbox -d cf delete-disk vol-shw8f293f2f2
-    bosh -e vbox delete-disk --dynamic service-instance-1234
+    bosh -e my-env -d cf delete-disk vol-shw8f293f2f2
+    bosh -e my-env delete-disk --dynamic service-instance-1234
     ```
 
 ---
@@ -1329,22 +1327,22 @@ bosh -e my-env config --type=deploy --name=default
 
     ```shell
     # execute command on all instances in a deployment
-    bosh -e vbox -d cf ssh -c 'uptime'
+    bosh -e my-env -d cf ssh -c 'uptime'
 
     # execute command on one instance group
-    bosh -e vbox -d cf ssh diego-cell -c 'uptime'
+    bosh -e my-env -d cf ssh diego-cell -c 'uptime'
 
     # execute command on a single instance
-    bosh -e vbox -d cf ssh diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 -c 'uptime'
+    bosh -e my-env -d cf ssh diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0 -c 'uptime'
 
     # execute command with passwordless sudo
-    bosh -e vbox -d cf ssh diego-cell -c 'sudo lsof -i|grep LISTEN'
+    bosh -e my-env -d cf ssh diego-cell -c 'sudo lsof -i|grep LISTEN'
 
     # present output in a table by instance
-    bosh -e vbox -d cf ssh -c 'uptime' -r
+    bosh -e my-env -d cf ssh -c 'uptime' -r
 
     # port forward UAA port locally
-    bosh -e vbox -d cf ssh uaa/0 --opts ' -L 8080:localhost:8080'
+    bosh -e my-env -d cf ssh uaa/0 --opts ' -L 8080:localhost:8080'
     ```
 
 #### SCP {: #scp }
@@ -1365,19 +1363,19 @@ bosh -e my-env config --type=deploy --name=default
 
     ```shell
     # copy file from this machine to machines a deployment
-    bosh -e vbox -d cf scp ~/Downloads/script.sh :/tmp
-    bosh -e vbox -d cf scp ~/Downloads/script.sh diego-cell:/tmp
-    bosh -e vbox -d cf scp ~/Downloads/script.sh diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0:/tmp
-    bosh -e vbox -d cf scp ~/Downloads/script.ps1 windows_diego_cell:c:/temp/script
+    bosh -e my-env -d cf scp ~/Downloads/script.sh :/tmp
+    bosh -e my-env -d cf scp ~/Downloads/script.sh diego-cell:/tmp
+    bosh -e my-env -d cf scp ~/Downloads/script.sh diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0:/tmp
+    bosh -e my-env -d cf scp ~/Downloads/script.ps1 windows_diego_cell:c:/temp/script
 
     # copy file from remote machines in a deployment to this machine
-    bosh -e vbox -d cf scp :/tmp/script.sh ~/Downloads
-    bosh -e vbox -d cf scp diego-cell:/tmp/script.sh ~/Downloads
-    bosh -e vbox -d cf scp diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0:/tmp/script.sh ~/Downloads
-    bosh -e vbox -d cf scp windows_diego_cell:c:/temp/script/script.ps1:~/Downloads
+    bosh -e my-env -d cf scp :/tmp/script.sh ~/Downloads
+    bosh -e my-env -d cf scp diego-cell:/tmp/script.sh ~/Downloads
+    bosh -e my-env -d cf scp diego-cell/209c42e5-3c1a-432a-8445-ab8d7c9f69b0:/tmp/script.sh ~/Downloads
+    bosh -e my-env -d cf scp windows_diego_cell:c:/temp/script/script.ps1:~/Downloads
 
     # copy files from each instance into instance specific local directory
-    bosh -e vbox -d cf scp diego-cell:/tmp/logs/ /tmp/logs/((instance_id))
+    bosh -e my-env -d cf scp diego-cell:/tmp/logs/ /tmp/logs/((instance_id))
     ```
   
 ---
@@ -1403,25 +1401,25 @@ bosh -e my-env config --type=deploy --name=default
 
     ```shell
     # capture network traffic on all instances in a deployment
-    bosh -e vbox -d cf pcap -o capture.pcap
+    bosh -e my-env -d cf pcap -o capture.pcap
     
     # don't ask for user confirmation and establish 100 connections in parallel (default: 5)
-    bosh -e vbox -d cf pcap -o capture.pcap --non-interactive --parallel 100
+    bosh -e my-env -d cf pcap -o capture.pcap --non-interactive --parallel 100
 
     # capture network traffic on one instance group
-    bosh -e vbox -d cf pcap router -o capture.pcap
+    bosh -e my-env -d cf pcap router -o capture.pcap
 
     # capture network traffic on a single instance
-    bosh -e vbox -d cf pcap router/209c42e5-3c1a-432a-8445-ab8d7c9f1111 -o capture.pcap
+    bosh -e my-env -d cf pcap router/209c42e5-3c1a-432a-8445-ab8d7c9f1111 -o capture.pcap
     
     # capture network traffic on multiple capture groups or instances in a deployment
-    bosh -e vbox -d cf pcap nats router/0 -o capture.pcap
+    bosh -e my-env -d cf pcap nats router/0 -o capture.pcap
 
     # capture network traffic with filter for a specific source host
-    bosh -e vbox -d cf pcap router -f "src host 192.168.1.11" -o capture.pcap
+    bosh -e my-env -d cf pcap router -f "src host 192.168.1.11" -o capture.pcap
     
     # capture network traffic with snap length 64 to save the first 64 bytes of each packet and filter for specific hosts
-    bosh -e vbox -d cf pcap router -f "host 192.168.1.11 or host 192.168.1.15" -s 64 -o capture.pcap
+    bosh -e my-env -d cf pcap router -f "host 192.168.1.11 or host 192.168.1.15" -s 64 -o capture.pcap
     ```
 
 ---
@@ -1435,13 +1433,13 @@ bosh -e my-env config --type=deploy --name=default
     Lists all errands defined by the deployment.
 
     ```shell
-    bosh -e vbox -d cf es
+    bosh -e my-env -d cf es
     ```
 
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as '?'
+    Using environment '10.245.0.10' as '?'
 
     Using deployment 'cf'
 
@@ -1469,31 +1467,31 @@ bosh -e my-env config --type=deploy --name=default
     See [Errands](errands.md) for details.
 
     ```shell
-    bosh -e vbox -d cf run-errand smoke-tests
-    bosh -e vbox -d cf run-errand smoke-tests --keep-alive
-    bosh -e vbox -d cf run-errand smoke-tests --when-changed
+    bosh -e my-env -d cf run-errand smoke-tests
+    bosh -e my-env -d cf run-errand smoke-tests --keep-alive
+    bosh -e my-env -d cf run-errand smoke-tests --when-changed
 
     # print heartbeat every 30s (default) to prevent CI/CD inactivity timeouts
-    bosh -e vbox -d cf run-errand smoke-tests --with-heartbeat
+    bosh -e my-env -d cf run-errand smoke-tests --with-heartbeat
 
     # print heartbeat every 10s
-    bosh -e vbox -d cf run-errand smoke-tests --with-heartbeat=10
+    bosh -e my-env -d cf run-errand smoke-tests --with-heartbeat=10
 
     # execute errand on all instances that have colocated status errand
-    bosh -e vbox -d zookeeper run-errand status
+    bosh -e my-env -d zookeeper run-errand status
 
     # execute errand on one instance
-    bosh -e vbox -d zookeeper run-errand status --instance zookeeper/3e977542-d53e-4630-bc40-72011f853cb5
+    bosh -e my-env -d zookeeper run-errand status --instance zookeeper/3e977542-d53e-4630-bc40-72011f853cb5
 
     # execute errand on one instance within an instance group
     # (note that select instance may not necessarily be first based on its index)
-    bosh -e vbox -d zookeeper run-errand status --instance zookeeper/first
+    bosh -e my-env -d zookeeper run-errand status --instance zookeeper/first
 
     # execute errand on all instance in an instance group
-    bosh -e vbox -d zookeeper run-errand status --instance zookeeper
+    bosh -e my-env -d zookeeper run-errand status --instance zookeeper
 
     # execute errand on two instances
-    bosh -e vbox -d zookeeper run-errand status \
+    bosh -e my-env -d zookeeper run-errand status \
       --instance zookeeper/671d5b1d-0310-4735-8f58-182fdad0e8bc \
       --instance zookeeper/3e977542-d53e-4630-bc40-72011f853cb5
     ```
@@ -1513,16 +1511,16 @@ bosh -e my-env config --type=deploy --name=default
 
     ```shell
     # currently active tasks
-    bosh -e vbox ts
+    bosh -e my-env ts
 
     # currently active tasks for my-dep deployment
-    bosh -e vbox -d my-dep ts
+    bosh -e my-env -d my-dep ts
     ```
 
     Should result in:
 
     ```text
-    Using environment '192.168.56.6' as '?'
+    Using environment '10.245.0.10' as '?'
 
     #   State  Started At                    Finished At                   User   Deployment   Description                   Result
 
@@ -1537,10 +1535,10 @@ bosh -e my-env config --type=deploy --name=default
 
     ```shell
     # show last 30 tasks
-    bosh -e vbox ts -r --all
+    bosh -e my-env ts -r --all
 
     # show last 1000 tasks
-    bosh -e vbox ts -r=1000
+    bosh -e my-env ts -r=1000
     ```
 
 #### Task {: #task }
@@ -1557,8 +1555,8 @@ bosh -e my-env config --type=deploy --name=default
     - `ID` ID of the task
 
     ```shell
-    bosh -e vbox t 281
-    bosh -e vbox t 281 --debug
+    bosh -e my-env t 281
+    bosh -e my-env t 281 --debug
     ```
 
 #### Cancel-Task {: #cancel-task }
@@ -1568,7 +1566,7 @@ bosh -e my-env config --type=deploy --name=default
     Cancel task at its next checkpoint. Does not wait until task is cancelled.
 
     ```shell
-    bosh -e vbox ct 281
+    bosh -e my-env ct 281
     ```
 
 #### Cancel-Tasks {: #cancel-tasks }
@@ -1581,7 +1579,7 @@ bosh -e my-env config --type=deploy --name=default
     - `-s`, `--state=STATE` task states to cancel (queued, processing) (default: queued)
 
     ```shell
-    bosh -e vbox cts \
+    bosh -e my-env cts \
          -d my-dep \
          -t scan_and_fix \
          -t update_deployment \
@@ -1613,7 +1611,7 @@ bosh -e my-env config --type=deploy --name=default
     Deletes snapshot.
 
     ```shell
-    bosh -e vbox -d cf delete-snapshot snap-shw38ty83f2f2
+    bosh -e my-env -d cf delete-snapshot snap-shw38ty83f2f2
     ```
 
 #### Delete-Snapshots {: #delete-snapshots }
@@ -1687,7 +1685,7 @@ bosh -e my-env config --type=deploy --name=default
     - `-o`, `--orphaned` List orphaned networks
 
     ```shell
-    bosh -e vbox networks
+    bosh -e my-env networks
     ```
 
 #### Delete-Network {: #delete-network}
@@ -1697,7 +1695,7 @@ bosh -e my-env config --type=deploy --name=default
     Deletes a network created during deployment. Check [CPI methods](https://bosh.io/docs/cpi-api-v2-method/create-network/#create_network) for more details
 
     ```shell
-    bosh -e vbox delete-network network-name
+    bosh -e my-env delete-network network-name
     ```
 
 ---
@@ -1744,16 +1742,15 @@ bosh -e my-env config --type=deploy --name=default
     ```shell
     bosh int bosh-deployment/bosh.yml \
       --vars-store ./creds.yml \
-      -o bosh-deployment/virtualbox/cpi.yml \
-      -o bosh-deployment/virtualbox/outbound-network.yml \
-      -o bosh-deployment/bosh-lite.yml \
+      -o bosh-deployment/docker/cpi.yml \
+      -o bosh-deployment/docker/unix-sock.yml \
       -o bosh-deployment/jumpbox-user.yml \
-      -v director_name=vbox \
-      -v internal_ip=192.168.56.6 \
-      -v internal_gw=192.168.56.1 \
-      -v internal_cidr=192.168.56.0/24 \
-      -v network_name=vboxnet0 \
-      -v outbound_network_name=NatNetwork
+      -v director_name=my-env \
+      -v internal_ip=10.245.0.10 \
+      -v internal_gw=10.245.0.1 \
+      -v internal_cidr=10.245.0.0/16 \
+      -v docker_host=unix:///var/run/docker.sock \
+      -v network=bosh-net
 
     bosh int creds.yml --path /admin_password
     # skh32i7rdfji4387hg

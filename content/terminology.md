@@ -26,7 +26,7 @@ Tool that was replaced by CLI v2's `create-env` command used for creating and up
 
 ## BOSH Lite {: #bosh-lite }
 
-BOSH Lite (aka bosh-lite) is a Director VM that is configured to use Warden CPI, which emulates VMs with containers. It's typically installed locally with VirtualBox; however, it could also be installed onto any cloud BOSH supports. [See usage details](bosh-lite.md)
+BOSH Lite (aka bosh-lite) is a historical term for a Director that uses containers instead of VMs, which makes it well suited for local development and CI. It originally referred to a Director VM running the Warden CPI, typically installed locally with VirtualBox. Both the Warden and VirtualBox CPIs have been deprecated (see [RFC-0067](https://github.com/cloudfoundry/community/blob/main/toc/rfc/rfc-0067-deprecate-warden-vbox-cpis.md)); today the same workflow is provided by the [Docker CPI](docker-cpi.md). See the [Quick Start](quick-start.md) to run a Director on Docker locally.
 
 ---
 

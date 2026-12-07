@@ -26,7 +26,7 @@ Started validating
   Downloading stemcell...  Finished (00:00:02)
   Validating stemcell... Finished (00:00:04)
   Downloading release 'bosh'...  Finished (00:00:01)
-  Downloading release 'bosh-warden-cpi'...  Finished (00:00:01)
+  Downloading release 'bosh-docker-cpi'...  Finished (00:00:01)
   Validating releases... Finished (00:00:03)
   Validating deployment manifest... Finished (00:00:00)
   Validating cpi release... Finished (00:00:00)
@@ -39,8 +39,6 @@ Started installing CPI
   Installing packages... Finished (00:00:01)
   Installing job 'cpi'... Finished (00:00:00)
 Finished installing CPI (00:00:16)
-
-Starting registry... Finished (00:00:00)
 
 Uploading stemcell 'bosh-warden-boshlite-ubuntu-noble/0000'... Finished (00:00:14)
 
@@ -86,7 +84,7 @@ bosh envs
 ```text
 URL            Alias
 10.0.0.6       aws
-192.168.56.6   vbox
+10.245.0.10    my-env
 
 2 environments
 
@@ -153,7 +151,7 @@ Started validating
   Downloading stemcell...  Finished (00:00:02)
   Validating stemcell... Finished (00:00:04)
   Downloading release 'bosh'...  Finished (00:00:01)
-  Downloading release 'bosh-warden-cpi'...  Finished (00:00:01)
+  Downloading release 'bosh-docker-cpi'...  Finished (00:00:01)
   Validating releases... Finished (00:00:03)
   Validating deployment manifest... Finished (00:00:00)
   Validating cpi release... Finished (00:00:00)
@@ -166,8 +164,6 @@ Started installing CPI
   Installing packages... Finished (00:00:01)
   Installing job 'cpi'... Finished (00:00:00)
 Finished installing CPI (00:00:16)
-
-Starting registry... Finished (00:00:00)
 
 Started deleting deployment
   Waiting for the agent on VM 'eadd5540-2816-41c1-5ca3-672818e4f829'... Finished (00:00:00)

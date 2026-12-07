@@ -24,7 +24,7 @@ nav:
   - Google Cloud Platform: init-google.md
   - Microsoft Azure: init-azure.md
   - OpenStack: init-openstack.md
-  - VirtualBox: bosh-lite.md
+  - VirtualBox (deprecated): bosh-lite.md
   - VMware vSphere: init-vsphere.md
 - Guides:
   - Deploying Software:
@@ -273,6 +273,8 @@ nav:
     - IAM Users: aws-iam-users.md
     - IAM Profiles: aws-iam-instance-profiles.md
     - Using Instance Storage: aws-instance-storage.md
+  - Docker:
+    - Usage: docker-cpi.md
   - Google Cloud Platform:
     - Overview: google.md
     - Usage: google-cpi.md
@@ -293,9 +295,8 @@ nav:
     - Using Keystone API v2: openstack-keystonev2.md
     - Using Light Stemcells: openstack-light-stemcells.md
     - Multi-homed VMs: openstack-multiple-networks.md
-    - Extended Registry configuration: openstack-registry.md
     - Self-signed Endpoints: openstack-self-signed-endpoints.md
-  - VirtualBox:
+  - VirtualBox (deprecated):
     - Usage: virtualbox-cpi.md
   - VMware vSphere:
     - Overview: vsphere.md
@@ -308,7 +309,7 @@ nav:
     - Storage DRS and vMotion Support: vsphere-vmotion-support.md
     - Bootstrapping with Resource Pools: init-vsphere-rp.md
     - Using Human-readable VM names: vsphere-human-readable-names.md
-  - Warden:
+  - Warden (deprecated):
     - Usage: warden-cpi.md
 - Stemcells: '/stemcells/'
 - Releases: '/releases/'

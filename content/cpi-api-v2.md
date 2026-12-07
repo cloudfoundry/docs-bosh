@@ -43,44 +43,12 @@ resource_pools:
 - V1 of the CPI API contract is deprecated, and need not be implemented.
     - Reference [CPI API V1](cpi-api-v1.md).
 
-### Reference Table (Based on each component version)
-
-For registry-less operation to be possible, the director and CPI must implement v2 of the API contract and the stemcell must contain a version of the agent implementing v2 as well. In the table below, `user-metadata` refers to the agent settings sent with `create_vm`.
-
-| Director | CPI   | Stemcell | Should update registry       | Add *full agent settings*\* to IaaS `user-metadata`? |
-|----------|-------|----------|------------------------------|-----------------------------------------------------|
-| 1        | 1     | 1        | Update registry              | No                                                  |
-| 1        | 1     | 2        | Update registry              | No                                                  |
-| 1        | 2     | 2        | Update registry              | No                                                  |
-| **2**    | **2** | **2**    | **Do not write to registry** | **Yes**                                             |
-| 1        | 2     | 1        | Update registry              | No                                                  |
-| 2        | 2     | 1        | Update registry              | No                                                  |
-| 2        | 1     | 1        | Update registry              | No                                                  |
-| 2        | 1     | 2        | Update registry              | No                                                  |
-
-\* see below for information on the settings to write to `user-metadata`.
+!!! note
+    Before CPI API V2, the agent fetched most of its settings from the BOSH registry. The registry was removed in Director v272.0.0, so CPIs can no longer rely on it and must pass the full agent settings to the VM.
 
 ### Agent/VM Bootstrap Settings
 
-When using the registry, the agent needs a minimal set of settings on bootstrap, including the registry location. When operating in registry-less mode, a more complete set of information is given to the agent via `user-metadata` through `create_vm`. The contents of `user-metadata` are IaaS-specific. For example, AWS uses the `user_data` field during instance creation.
-
-#### Registry is used, CPI contract V1 and V2 (see above for conditions)
-
-```json
-{
-  "dns": {},
-  "networks": {},
-  "registry": {
-    "endpoint": "...",
-    "user": "...",
-    "password": "..."
-  }
-}
-```
-
-The remainder of the required settings are then fetched from the registry. The CPI has already written disk settings, etc.
-
-#### Registry is bypassed, CPI contract V2 only
+The full agent settings are given to the agent via `user-metadata` through `create_vm`. The contents of `user-metadata` are IaaS-specific. For example, AWS uses the `user_data` field during instance creation.
 
 ```json
 {
