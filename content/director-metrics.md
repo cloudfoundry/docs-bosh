@@ -33,8 +33,11 @@ This can be configured via:
 
 ## Available Metrics
 
-The metrics server serves two endpoints, `/metrics` and `/api_metrics`. Currently it exposes the following metrics:
+The metrics server serves two endpoints, `/metrics` and `/api_metrics`.
 
+The `/metrics` endpoint exposes metrics about the director and its deployments. They are refreshed every 30 seconds. Currently it exposes the following metrics:
+
+* `bosh_deploy_config_enabled`: Whether a config of type `deploy` is uploaded. 0 for no, 1 for yes.
 * `bosh_resurrection_enabled`: Status of resurrection. 0 for disabled, 1 for enabled.
 * `bosh_tasks_total`: Number of BOSH active tasks, labeled with their current state (either 'processing' or 'queued') and type.
 * `bosh_networks_dynamic_ips_total`: Size of network pool for all dynamically allocated IP addresses.
@@ -45,7 +48,13 @@ The metrics server serves two endpoints, `/metrics` and `/api_metrics`. Currentl
 * `bosh_failing_instances`: Number of failing instances per deployment.
 * `bosh_stopped_instances`: Number of stopped instances per deployment.
 * `bosh_unknown_instances`: Number of instances with an unknown state per deployment.
-* Generic API metrics for the director's endpoints including number of requests and response time.
+* `bosh_meltdown`: Whether a deployment is in [meltdown](resurrector.md), in which case the Resurrector pauses resurrection for it. 0 for no, 1 for yes. Available with BOSH release v283.1.24+.
+
+The `/api_metrics` endpoint exposes generic API metrics for the director's endpoints:
+
+* `http_server_requests_total`: Number of requests handled by the director, labeled with the response code, method and path.
+* `http_server_request_duration_seconds`: Response time of the director, labeled with method and path.
+* `http_server_exceptions_total`: Number of exceptions raised by the director, labeled with the exception class.
 
 ## BOSH Director VM Metrics
 
