@@ -123,7 +123,7 @@ jobs:
         - service.cf.internal
 ```
 
-BOSH DNS drops **all** routing domains and alias suffixes (falling back to per-alias registration) when it may forward queries to the `systemd-resolved` stub resolver, since a name BOSH DNS cannot answer would otherwise loop back between the two. For either feature to take effect, set `disable_recursors: true` (as above), or set recursors that exclude the stub addresses `127.0.0.53` and `127.0.0.54`.
+If `configure_systemd_resolved` is `true`, `disable_recursors` is not set, and recursors include the `systemd-resolved` stub resolver (`127.0.0.53` or `127.0.0.54`, or a hostname that could resolve to them), setting either `routing_domains` or `alias_suffixes` causes **template rendering to fail**. A name BOSH DNS cannot answer would otherwise loop between BOSH DNS and `systemd-resolved`. Set `disable_recursors: true` (as above), or configure `recursors` to exclude the stub addresses.
 
 #### Alias suffix files
 
@@ -140,9 +140,17 @@ jobs:
 ```
 
 !!! note
-    The same stub-resolver guard described above applies here: without `disable_recursors: true` (or non-stub recursors), configured alias suffixes are silently ignored and BOSH DNS falls back to per-alias registration. Alias suffixes also cannot cover director link aliases that contain a uuid placeholder (these are expanded per instance); use `systemd_resolved.routing_domains` for those.
+    The same render-time check applies to `alias_suffixes`: setting it alongside a stub-reaching recursor also fails template rendering. Alias suffixes cannot cover director link aliases with a uuid placeholder (expanded per instance at runtime); use `systemd_resolved.routing_domains` for those.
 
-Other release jobs can drop a `dns/alias_suffixes.json` file (same format as `aliases.json`) to register their own suffix mappings. By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`.
+Other release jobs can contribute suffix mappings via `dns/alias_suffixes.json`. Unlike `aliases.json` (which maps aliases to arrays of targets), `alias_suffixes.json` maps each alias to a single parent domain string:
+
+```json
+{
+  "bbs.service.cf.internal": "service.cf.internal"
+}
+```
+
+By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`. These files are checked at **runtime** only: if the stub-resolver constraint is not met, entries from them are silently dropped and BOSH DNS logs a warning.
 
 !!! note
     When unconfigured, behavior is unchanged from previous releases.
