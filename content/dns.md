@@ -123,25 +123,29 @@ jobs:
         - service.cf.internal
 ```
 
-BOSH DNS guards against routing-domain loops: if a configured routing domain would cause queries to cycle between BOSH DNS and `systemd-resolved`, the system falls back to registering individual aliases.
+BOSH DNS drops **all** routing domains and alias suffixes (falling back to per-alias registration) when it may forward queries to the `systemd-resolved` stub resolver, since a name BOSH DNS cannot answer would otherwise loop back between the two. For either feature to take effect, set `disable_recursors: true` (as above), or set recursors that exclude the stub addresses `127.0.0.53` and `127.0.0.54`.
 
 #### Alias suffix files
 
-For finer-grained control, the [`alias_suffixes`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffixes) property (or [`alias_suffix_files_glob`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffix_files_glob) for file-based configuration) maps individual aliases to a representative parent domain. `systemd-resolved` is configured with the parent domain in place of each alias.
+For finer-grained control, the [`alias_suffixes`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffixes) property (or [`alias_suffix_files_glob`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffix_files_glob) for file-based configuration) maps individual aliases to a representative parent domain. `systemd-resolved` is configured with the parent domain in place of each alias. The mapped domain must be the alias itself or a parent of it.
 
 ```yaml
 jobs:
 - name: bosh-dns
   properties:
     configure_systemd_resolved: true
+    disable_recursors: true
     alias_suffixes:
       bbs.service.cf.internal: service.cf.internal
 ```
 
+!!! note
+    The same stub-resolver guard described above applies here: without `disable_recursors: true` (or non-stub recursors), configured alias suffixes are silently ignored and BOSH DNS falls back to per-alias registration. Alias suffixes also cannot cover director link aliases that contain a uuid placeholder (these are expanded per instance); use `systemd_resolved.routing_domains` for those.
+
 Other release jobs can drop a `dns/alias_suffixes.json` file (same format as `aliases.json`) to register their own suffix mappings. By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`.
 
 !!! note
-    When unconfigured, behavior is byte-identical to previous releases.
+    When unconfigured, behavior is unchanged from previous releases.
 
 ---
 
