@@ -139,6 +139,9 @@ jobs:
       bbs.service.cf.internal: service.cf.internal
 ```
 
+!!! warning
+    Like a routing domain, an alias suffix registers its parent domain (e.g. `service.cf.internal`) with `systemd-resolved`, handing the entire zone to BOSH DNS. Only map to a parent zone where BOSH DNS is the sole authoritative resolver; avoid zones shared with other resolvers.
+
 !!! note
     The same render-time check applies to `alias_suffixes`: setting it alongside a stub-reaching recursor also fails template rendering. Alias suffixes cannot cover director link aliases with a uuid placeholder (expanded per instance at runtime); use `systemd_resolved.routing_domains` for those.
 
@@ -150,7 +153,7 @@ Other release jobs can contribute suffix mappings via `dns/alias_suffixes.json`.
 }
 ```
 
-By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`. These files are checked at **runtime** only: if the stub-resolver constraint is not met, entries from them are silently dropped and BOSH DNS logs a warning.
+By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`. These files are checked at **runtime** only: if the stub-resolver constraint is not met, entries from them are dropped and BOSH DNS logs a warning.
 
 !!! note
     When unconfigured, behavior is unchanged from previous releases.
