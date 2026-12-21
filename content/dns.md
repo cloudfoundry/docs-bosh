@@ -98,6 +98,53 @@ Example with `recursor_selection` set to "serial":
     release: bosh-dns
 ```
 
+### Reducing systemd-resolved domain registrations (Noble) {: #systemd-resolved-domain-limit }
+
+On Ubuntu Noble, `systemd-resolved` enforces a limit of **256 domains per link**. Large deployments with many aliases (e.g. CF deployments) can exceed this limit, causing BOSH DNS to fail to register aliases with `systemd-resolved`.
+
+To work around this, two approaches are available when `configure_systemd_resolved` is `true`:
+
+#### Routing domains
+
+The [`systemd_resolved.routing_domains`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dsystemd_resolved.routing_domains) property specifies parent domains that cover all BOSH DNS names beneath them. Instead of registering every individual alias, `systemd-resolved` is configured with the parent domain, which causes it to forward all queries under that zone to BOSH DNS.
+
+!!! warning
+    Claiming a routing domain hands the entire zone to BOSH DNS. Only use zones (e.g. `bosh`, `service.cf.internal`) where BOSH DNS is the sole authoritative resolver. Avoid zones shared with other resolvers.
+
+```yaml
+jobs:
+- name: bosh-dns
+  properties:
+    configure_systemd_resolved: true
+    disable_recursors: true
+    systemd_resolved:
+      routing_domains:
+        - bosh
+        - service.cf.internal
+```
+
+BOSH DNS guards against routing-domain loops: if a configured routing domain would cause queries to cycle between BOSH DNS and `systemd-resolved`, the system falls back to registering individual aliases.
+
+#### Alias suffix files
+
+For finer-grained control, the [`alias_suffixes`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffixes) property (or [`alias_suffix_files_glob`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffix_files_glob) for file-based configuration) maps individual aliases to a representative parent domain. `systemd-resolved` is configured with the parent domain in place of each alias.
+
+```yaml
+jobs:
+- name: bosh-dns
+  properties:
+    configure_systemd_resolved: true
+    alias_suffixes:
+      bbs.service.cf.internal: service.cf.internal
+```
+
+Other release jobs can drop a `dns/alias_suffixes.json` file (same format as `aliases.json`) to register their own suffix mappings. By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`.
+
+!!! note
+    When unconfigured, behavior is byte-identical to previous releases.
+
+---
+
 ### Aliases {: #aliases }
 
 DNS release allows operators to specify custom names for BOSH generated DNS records to ease migration or work with legacy software that requires very specific DNS record formats (e.g. `master0`, `slave0`, `slave1`).
