@@ -1,3 +1,6 @@
+!!! warning "Deprecated"
+    The VirtualBox CPI is deprecated per [RFC-0067](https://github.com/cloudfoundry/community/blob/main/toc/rfc/rfc-0067-deprecate-warden-vbox-cpis.md). No new releases will be cut after 2027-03-03. Use the [Docker CPI](docker-cpi.md) instead; see the [Quick Start](quick-start.md) to run a Director locally.
+
 # VirtualBox CPI Cloud Properties
 
 This topic describes cloud properties for different resources created by the [VirtualBox CPI](https://bosh.io/releases/github.com/cloudfoundry/bosh-virtualbox-cpi-release). VirtualBox CPI works with [vSphere ESXI stemcells](https://bosh.io/stemcells/bosh-vsphere-esxi-ubuntu-noble).

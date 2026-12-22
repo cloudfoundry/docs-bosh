@@ -1,3 +1,6 @@
+!!! warning "Deprecated"
+    BOSH Lite on VirtualBox, which uses the Warden and VirtualBox CPIs, is deprecated per [RFC-0067](https://github.com/cloudfoundry/community/blob/main/toc/rfc/rfc-0067-deprecate-warden-vbox-cpis.md). No new releases will be cut after 2027-03-03. Use the [Docker CPI](docker-cpi.md) instead; see the [Quick Start](quick-start.md) to run a Director locally.
+
 # VirtualBox
 
 BOSH Lite v2 is a Director VM running in VirtualBox (typically locally). It is managed via [CLI v2](cli-v2.md). Internally CPI uses containers to emulate VMs which makes it an excellent choice for:

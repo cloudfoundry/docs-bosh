@@ -34,11 +34,11 @@ No return value
 
 ### Implementations
 
-- [bosh-warden-cpi-release](https://github.com/cloudfoundry/bosh-warden-cpi-release/blob/main/src/bosh-warden-cpi/action/delete_vm.go)
+- [cloudfoundry/bosh-docker-cpi-release](https://github.com/cloudfoundry/bosh-docker-cpi-release/blob/main/src/bosh-docker-cpi/cpi/delete_vm.go)
 
 #### Changes for V2 of the API contract
 
-The signature for `delete_vm` is the same as in V1 pf the API contract. For CPIs that previously used the registry to track mount points, V2 does not necessarily use the registry. The registry is used if the stemcell API version is not sufficient. The Agent receives an `unmount_disk` from the Director and deletes the persistent disk settings when not using the registry. See [CPI V2 Migration Guide](../cpi-api-v2-migration-guide.md) for more information.
+The signature for `delete_vm` is the same as in V1 of the API contract. CPIs that previously used the registry to track mount points no longer need to, as the registry was removed in Director v272.0.0. The Agent receives an `unmount_disk` from the Director and deletes the persistent disk settings. See [CPI V2 Migration Guide](../cpi-api-v2-migration-guide.md) for more information.
 
 ## Related
 

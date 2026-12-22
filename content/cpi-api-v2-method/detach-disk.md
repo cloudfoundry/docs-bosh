@@ -51,11 +51,11 @@ No return value
 
 ### Implementations
 
-- [cloudfoundry/bosh-warden-cpi-release](https://github.com/cloudfoundry/bosh-warden-cpi-release/blob/main/src/bosh-warden-cpi/action/detach_disk.go)
+- [cloudfoundry/bosh-docker-cpi-release](https://github.com/cloudfoundry/bosh-docker-cpi-release/blob/main/src/bosh-docker-cpi/cpi/detach_disk.go)
 
 #### Changes for V2 of the API contract
 
-The signature for `detach_disk` is the same as in V1 of the API contract. For CPIs that previously used the registry to track mount points, V2 does not necessarily use the registry. The registry should be used if the stemcell API version is not sufficient. Without the registry, the Agent receives a message from the Director to remove the persistent disk from its settings. See [CPI V2 Migration Guide](../cpi-api-v2-migration-guide.md) for more information.
+The signature for `detach_disk` is the same as in V1 of the API contract. CPIs that previously used the registry to track mount points no longer need to, as the registry was removed in Director v272.0.0. The Agent receives a message from the Director to remove the persistent disk from its settings. See [CPI V2 Migration Guide](../cpi-api-v2-migration-guide.md) for more information.
 
 ## Related
 

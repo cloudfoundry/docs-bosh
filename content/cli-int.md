@@ -87,16 +87,15 @@ Here is a more realistic example of using base YAML document (`bosh.yml`) from [
 bosh create-env ~/workspace/bosh-deployment/bosh.yml \
   --state state.json \
   --vars-store ./creds.yml
-  -o ~/workspace/bosh-deployment/virtualbox/cpi.yml \
-  -o ~/workspace/bosh-deployment/virtualbox/outbound-network.yml \
-  -o ~/workspace/bosh-deployment/bosh-lite.yml \
+  -o ~/workspace/bosh-deployment/docker/cpi.yml \
+  -o ~/workspace/bosh-deployment/docker/unix-sock.yml \
   -o ~/workspace/bosh-deployment/jumpbox-user.yml \
-  -v director_name=vbox \
-  -v internal_ip=192.168.56.6 \
-  -v internal_gw=192.168.56.1 \
-  -v internal_cidr=192.168.56.0/24 \
-  -v network_name=vboxnet0 \
-  -v outbound_network_name=NatNetwork
+  -v director_name=my-env \
+  -v internal_ip=10.245.0.10 \
+  -v internal_gw=10.245.0.1 \
+  -v internal_cidr=10.245.0.0/16 \
+  -v docker_host=unix:///var/run/docker.sock \
+  -v network=bosh-net
 ```
 
 ### Explicit declaration {: #explicit }
