@@ -117,6 +117,7 @@ The [`systemd_resolved.routing_domains`](https://bosh.io/jobs/bosh-dns?source=gi
 ```yaml
 jobs:
 - name: bosh-dns
+  release: bosh-dns
   properties:
     configure_systemd_resolved: true
     disable_recursors: true
@@ -140,6 +141,7 @@ For finer-grained control, the [`alias_suffixes`](https://bosh.io/jobs/bosh-dns?
 ```yaml
 jobs:
 - name: bosh-dns
+  release: bosh-dns
   properties:
     configure_systemd_resolved: true
     disable_recursors: true
