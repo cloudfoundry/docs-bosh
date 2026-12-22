@@ -103,7 +103,7 @@ Example with `recursor_selection` set to "serial":
 On Ubuntu Noble, `systemd-resolved` enforces a limit of **256 domains per link**. Large deployments with many aliases (e.g. CF deployments) can exceed this limit, causing BOSH DNS to fail to register aliases with `systemd-resolved`.
 
 !!! note
-    Available since [bosh-dns-release #191](https://github.com/cloudfoundry/bosh-dns-release/pull/191) (expected v1.40.0).
+    Available since [bosh-dns-release v1.39.41](https://github.com/cloudfoundry/bosh-dns-release/releases/tag/v1.39.41).
 
 To work around this, two approaches are available when `configure_systemd_resolved` is `true`:
 
