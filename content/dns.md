@@ -126,7 +126,12 @@ jobs:
         - service.cf.internal
 ```
 
-If `configure_systemd_resolved` is `true`, `disable_recursors` is not set, and recursors include the `systemd-resolved` stub resolver (`127.0.0.53` or `127.0.0.54`, or a hostname that could resolve to them), setting either `routing_domains` or `alias_suffixes` causes **template rendering to fail**. A name BOSH DNS cannot answer would otherwise loop between BOSH DNS and `systemd-resolved`. Set `disable_recursors: true` (as above), or configure `recursors` to exclude the stub addresses.
+When `configure_systemd_resolved` is `true` and `disable_recursors` is `false`, setting `routing_domains` or `alias_suffixes` causes **template rendering to fail** if BOSH DNS might forward queries to the `systemd-resolved` stub resolver. (Otherwise a name BOSH DNS cannot answer would loop between the two.) BOSH DNS might reach the stub when:
+
+- `recursors` is empty (the default) and is therefore treated as the stub addresses `127.0.0.53` and `127.0.0.54`; or
+- a `recursors` entry is a stub address, or a hostname that could resolve to one.
+
+To avoid this, set `disable_recursors: true` (as above), or set `recursors` to non-stub IP addresses.
 
 #### Alias suffix files
 
