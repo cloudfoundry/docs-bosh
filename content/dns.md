@@ -98,6 +98,78 @@ Example with `recursor_selection` set to "serial":
     release: bosh-dns
 ```
 
+### Reducing systemd-resolved domain registrations (Noble) {: #systemd-resolved-domain-limit }
+
+On Ubuntu Noble, `systemd-resolved` enforces a limit of **256 domains per link**. Large deployments with many aliases (e.g. CF deployments) can exceed this limit, causing BOSH DNS to fail to register aliases with `systemd-resolved`.
+
+!!! note
+    Available since [bosh-dns-release v1.39.41](https://github.com/cloudfoundry/bosh-dns-release/releases/tag/v1.39.41).
+
+To work around this, two approaches are available when `configure_systemd_resolved` is `true`:
+
+#### Routing domains
+
+The [`systemd_resolved.routing_domains`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dsystemd_resolved.routing_domains) property specifies parent domains that cover all BOSH DNS names beneath them. Instead of registering every individual alias, `systemd-resolved` is configured with the parent domain, which causes it to forward all queries under that zone to BOSH DNS.
+
+!!! warning
+    Claiming a routing domain hands the entire zone to BOSH DNS. Only use zones (e.g. `bosh`, `service.cf.internal`) where BOSH DNS is the sole authoritative resolver. Avoid zones shared with other resolvers.
+
+```yaml
+jobs:
+- name: bosh-dns
+  release: bosh-dns
+  properties:
+    configure_systemd_resolved: true
+    disable_recursors: true
+    systemd_resolved:
+      routing_domains:
+        - bosh
+        - service.cf.internal
+```
+
+When `configure_systemd_resolved` is `true` and `disable_recursors` is `false`, setting `routing_domains` or `alias_suffixes` causes **template rendering to fail** if BOSH DNS might forward queries to the `systemd-resolved` stub resolver. (Otherwise a name BOSH DNS cannot answer would loop between the two.) BOSH DNS might reach the stub when:
+
+- `recursors` is empty (the default) and is therefore treated as the stub addresses `127.0.0.53` and `127.0.0.54`; or
+- a `recursors` entry is a stub address, or a hostname that could resolve to one.
+
+To avoid this, set `disable_recursors: true` (as above), or set `recursors` to non-stub IP addresses.
+
+#### Alias suffix files
+
+For finer-grained control, the [`alias_suffixes`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffixes) property (or [`alias_suffix_files_glob`](https://bosh.io/jobs/bosh-dns?source=github.com/cloudfoundry/bosh-dns-release#p%3dalias_suffix_files_glob) for file-based configuration) maps individual aliases to a representative parent domain. `systemd-resolved` is configured with the parent domain in place of each alias. The mapped domain must be the alias itself or a parent of it.
+
+```yaml
+jobs:
+- name: bosh-dns
+  release: bosh-dns
+  properties:
+    configure_systemd_resolved: true
+    disable_recursors: true
+    alias_suffixes:
+      bbs.service.cf.internal: service.cf.internal
+```
+
+!!! warning
+    Like a routing domain, an alias suffix registers its parent domain (e.g. `service.cf.internal`) with `systemd-resolved`, handing the entire zone to BOSH DNS. Only map to a parent zone where BOSH DNS is the sole authoritative resolver; avoid zones shared with other resolvers.
+
+!!! note
+    The same render-time check applies to `alias_suffixes`: setting it alongside a stub-reaching recursor also fails template rendering. Alias suffixes cannot cover director link aliases with a uuid placeholder (expanded per instance at runtime); use `systemd_resolved.routing_domains` for those.
+
+Other release jobs can contribute suffix mappings via `dns/alias_suffixes.json`. Unlike `aliases.json` (which maps aliases to arrays of targets), `alias_suffixes.json` maps each alias to a single parent domain string:
+
+```json
+{
+  "bbs.service.cf.internal": "service.cf.internal"
+}
+```
+
+By default, `bosh-dns` globs `/var/vcap/jobs/*/dns/alias_suffixes.json`. These files are checked at **runtime** only: if the stub-resolver constraint is not met, entries from them are dropped and BOSH DNS logs a warning.
+
+!!! note
+    When unconfigured, behavior is unchanged from previous releases.
+
+---
+
 ### Aliases {: #aliases }
 
 DNS release allows operators to specify custom names for BOSH generated DNS records to ease migration or work with legacy software that requires very specific DNS record formats (e.g. `master0`, `slave0`, `slave1`).
