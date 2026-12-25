@@ -1,16 +1,20 @@
 platform: linux
+
 image_resource:
   type: registry-image
   source:
-    repository: squidfunk/mkdocs-material
-    tag: 9.7.6
+    repository: zensical/zensical
+    tag: 0.1.8
+
+inputs:
+  - name: docs
+
+outputs:
+  - name: docroot
+
 run:
   dir: docs
-  path: /usr/local/bin/mkdocs
+  path: /usr/local/bin/zensical
   args:
-  - build
-  - --site-dir=../docroot
-inputs:
-- name: docs
-outputs:
-- name: docroot
+    - build
+    - --site-dir=../docroot
