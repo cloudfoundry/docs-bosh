@@ -11,10 +11,10 @@ inputs:
 
 outputs:
   - name: docroot
+    path: docs/site/
 
 run:
   dir: docs
   path: /usr/local/bin/zensical
   args:
     - build
-    - --site-dir=../docroot
