@@ -11,7 +11,7 @@ inputs:
 
 outputs:
   - name: docroot
-    path: docs/site/
+    path: site/
 
 run:
   dir: docs
