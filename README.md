@@ -1,4 +1,4 @@
-General documentation for [BOSH](https://bosh.io/). We render these docs with [mkdocs](https://www.mkdocs.org/) using a [slightly-adapted](theme) [material](https://github.com/squidfunk/mkdocs-material) theme, and you can find a rendered version of these docs at [bosh.io/docs](https://bosh.io/docs/).
+General documentation for [BOSH](https://bosh.io/). We render these docs with [zensical](https://zensical.org/) using a [slightly-adapted](theme) [classic](https://zensical.org/docs/compatibility/mkdocs/migration/?h=classic#theme-variant) theme, and you can find a rendered version of these docs at [bosh.io/docs](https://bosh.io/docs/).
 
 ## Production
 Commits made to the `main` branch trigger documentation publication.
@@ -17,14 +17,10 @@ cd docs-bosh
 
 git submodule update --init --recursive
 
-# for quick development reloads
-docker run --rm -it -p 8000:8000 -v "${PWD}:/docs" \
-  squidfunk/mkdocs-material:9.7.6 \
-  -- serve --dev-addr=0.0.0.0:8000 --dirtyreload
-
-# for a production-like build environment (link checking, etc.)
-docker run --rm -it -p 8000:8000 -v "${PWD}:/docs" \
-  squidfunk/mkdocs-material:9.7.6
+# for quick development reloads  
+docker run --rm -it -p 8000:8000 -v "${PWD}:/docs"\
+ zensical/zensical:0.1.8 \
+ -- serve --dev-addr=0.0.0.0:8000
 ```
 
 You can then make changes in a text editor, and refresh in a local browser at <http://localhost:8000/>.
